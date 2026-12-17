@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   GATE_COOKIE,
+  isSiteOpen,
   isValidSession,
   passwordPageHtml,
   safeNextPath,
@@ -24,6 +25,10 @@ function isDocumentRequest(req: NextRequest) {
 }
 
 export async function middleware(req: NextRequest) {
+  if (isSiteOpen()) {
+    return NextResponse.next();
+  }
+
   const { pathname } = req.nextUrl;
 
   if (PUBLIC_PATHS.has(pathname)) {
