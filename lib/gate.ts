@@ -2,6 +2,14 @@
 
 export const GATE_COOKIE = "ng_gate";
 export const GATE_MAX_AGE = 30 * 24 * 60 * 60;
+
+/** Scheduled public launch: 2027-03-17 00:00:00 KST (= 2027-03-16 15:00:00 UTC). */
+export const SITE_OPEN_AT_ISO = "2027-03-17T00:00:00+09:00";
+export const SITE_OPEN_AT_MS = Date.parse(SITE_OPEN_AT_ISO);
+
+export function isSiteOpen(nowMs: number = Date.now()): boolean {
+  return nowMs >= SITE_OPEN_AT_MS;
+}
 const PAYLOAD_PREFIX = "v1";
 
 function textEncode(s: string) {
